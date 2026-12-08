@@ -77,6 +77,10 @@ class ConfigEntryManager(logging.Loggable):
     A MerossCloudProfile and the 'MQTTHub'.
     """
 
+    ADD_ENTITIES_DELAY = 0.5
+    """Delay (seconds) before registering dynamically created entities so that the ones
+    created in the same polling cycle are batched together (see add_entity)."""
+
     if TYPE_CHECKING:
 
         class DeviceEntryIdType(TypedDict):
@@ -311,9 +315,9 @@ class ConfigEntryManager(logging.Loggable):
             # Since in a polling cycle we might have multiple of this call maybe interleaved by
             # async code (due to multiple requests sent in the same poll cycle) we give a bit of
             # delay to the callback invocation so that we don't repeatedly schedule it back-to-back.
-            # This delay is now hardcoded but might be useful to declare a symbol should we need
-            # to synchronize testing.
-            self.schedule_callback(0.5, self._async_check_add_entities)
+            self.schedule_callback(
+                self.ADD_ENTITIES_DELAY, self._async_check_add_entities
+            )
         else:
             try:
                 self.added_entities[entity.PLATFORM].append(entity)
