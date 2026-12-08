@@ -290,7 +290,7 @@ class MtsWindowOpened(PrecreatingMappingParser):
         mc.KEY_DETECT: SwitchParser.DEF(icon="mdi:window-open-variant"),
     }
     # always carried in the payload: pre-created at device setup
-    PRECREATED_KEYS = (mc.KEY_STATUS,)
+    PRECREATED_KEYS = ()
 
 
 class MtsExternalSensorSwitch(SwitchParser):
